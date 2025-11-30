@@ -13,9 +13,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * Тесты для проверки класса ListPerformanceTester.
  * Тут мы проверяем не скорость (для этого мало итераций), а то,
  * что методы вообще работают правильно: добавляют, находят и удаляют элементы.
- *
- * @author Матвеев Антон
- * @version 1.0
  */
 class ListPerformanceTesterTest {
 

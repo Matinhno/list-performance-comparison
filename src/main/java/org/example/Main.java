@@ -1,35 +1,26 @@
-package org.example;
-
-import com.example.benchmark.BenchmarkResult;
-import com.example.benchmark.ListPerformanceTester;
+package com.example.benchmark;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.List;
 
-/**
- * Главный класс. Запускает тесты и выводит таблицу с результатами.
- *
- * @author Матвеев Антон
- * @version 1.0
- */
 public class Main {
 
-    /** Количество операций в каждом тесте. */
     private static final int ITERATIONS = 50_000;
 
     public static void main(String[] args) {
         ListPerformanceTester tester = new ListPerformanceTester();
-        List<BenchmarkResult> results = new ArrayList<>();
 
-        // Прогревочный запуск (не обязательно выводить, просто чтобы JVM разогналась)
-        results.add(runTests(tester, new ArrayList<>(), "ArrayList", ITERATIONS));
-        results.add(runTests(tester, new ArrayList<>(), "ArrayList", ITERATIONS));
+        System.out.println("Прогрев JVM (Warm-up)...");
+        // Реальный прогрев: просто вызываем методы, чтобы JIT-компилятор сработал
+        for (int i = 0; i < 500; i++) {
+            tester.testAdd(new ArrayList<>(), 100);
+            tester.testAdd(new LinkedList<>(), 100);
+        }
 
         System.out.println("Запуск тестов производительности...");
         printHeader();
 
-        // Замеряем добавление в конец
+        // --- ADD END ---
         testOperation("ArrayList", "add (end)", ITERATIONS,
                 () -> tester.testAdd(new ArrayList<>(), ITERATIONS));
         testOperation("LinkedList", "add (end)", ITERATIONS,
@@ -37,7 +28,7 @@ public class Main {
 
         printSeparator();
 
-        // Замеряем добавление в начало
+        // --- ADD START (Самая большая разница!) ---
         testOperation("ArrayList", "add (start)", ITERATIONS,
                 () -> tester.testAddToBegin(new ArrayList<>(), ITERATIONS));
         testOperation("LinkedList", "add (start)", ITERATIONS,
@@ -45,7 +36,7 @@ public class Main {
 
         printSeparator();
 
-        // Замеряем получение из середины
+        // --- GET MIDDLE ---
         testOperation("ArrayList", "get (middle)", ITERATIONS,
                 () -> tester.testGet(new ArrayList<>(), ITERATIONS));
         testOperation("LinkedList", "get (middle)", ITERATIONS,
@@ -53,7 +44,7 @@ public class Main {
 
         printSeparator();
 
-        // Замеряем удаление с начала
+        // --- REMOVE START ---
         testOperation("ArrayList", "remove (start)", ITERATIONS,
                 () -> tester.testRemoveFromBegin(new ArrayList<>(), ITERATIONS));
         testOperation("LinkedList", "remove (start)", ITERATIONS,
@@ -62,30 +53,12 @@ public class Main {
         printSeparator();
     }
 
-    /**
-     * Запускает переданный тест и выводит результат.
-     *
-     * @param type      какой список (имя)
-     * @param operation какая операция
-     * @param iter      сколько повторений
-     * @param action    код, который нужно замерить (лямбда)
-     */
     private static void testOperation(String type, String operation, int iter, TimeSupplier action) {
         long time = action.getAsLong();
         BenchmarkResult result = new BenchmarkResult(type, operation, iter, time);
         System.out.println(result);
     }
 
-    /**
-     * Заглушка для примера.
-     */
-    private static BenchmarkResult runTests(ListPerformanceTester tester, List<Integer> list, String name, int iter) {
-        return null;
-    }
-
-    /**
-     * Интерфейс, чтобы можно было передавать методы как параметры.
-     */
     @FunctionalInterface
     interface TimeSupplier {
         long getAsLong();

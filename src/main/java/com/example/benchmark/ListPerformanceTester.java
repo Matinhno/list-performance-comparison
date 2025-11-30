@@ -5,9 +5,6 @@ import java.util.List;
 /**
  * Класс, в котором находятся методы для тестирования списков.
  * Тут мы замеряем время выполнения операций add, get и remove.
- *
- * @author Матвеев Антон
- * @version 1.0
  */
 public class ListPerformanceTester {
 
@@ -34,7 +31,7 @@ public class ListPerformanceTester {
      *
      * @param list       список для теста
      * @param iterations сколько раз добавить
-     * @return время выполнения
+     * @return время выполнения в наносекундах
      */
     public long testAddToBegin(List<Integer> list, int iterations) {
         long start = System.nanoTime();
@@ -51,10 +48,10 @@ public class ListPerformanceTester {
      *
      * @param list       список
      * @param iterations сколько раз вызвать get
-     * @return время выполнения
+     * @return время выполнения в наносекундах
      */
     public long testGet(List<Integer> list, int iterations) {
-        // Сначала заполняем список, чтобы было что получать
+        // Сначала заполняем список, чтобы было что получать (время не идет в зачет)
         fillListIfEmpty(list, iterations);
 
         int index = list.size() / 2; // Берем элемент посередине
@@ -71,10 +68,10 @@ public class ListPerformanceTester {
      *
      * @param list       список
      * @param iterations сколько раз удалить
-     * @return время выполнения
+     * @return время выполнения в наносекундах
      */
     public long testRemoveFromBegin(List<Integer> list, int iterations) {
-        // Заполняем список перед удалением
+        // Заполняем список перед удалением (время не идет в зачет)
         fillListIfEmpty(list, iterations);
 
         long start = System.nanoTime();
@@ -89,7 +86,7 @@ public class ListPerformanceTester {
 
     /**
      * Метод заполняет список, если он пустой.
-     * Нужен для тестов get и remove.
+     * Нужен для тестов get и remove, чтобы операции имели смысл.
      */
     private void fillListIfEmpty(List<Integer> list, int count) {
         if (list.size() < count) {
